@@ -1,0 +1,12 @@
+student_id,experiment,variant,primary_path,delivery_pct,avg_delay_ms,p95_delay_ms,queue_drops,loop_or_dead_drops,path_switches,lsa_crossings,route_cost
+12624093,2A_Metric_Comparison,hop_load=8Mbps,R1->R5->R8,100.0,15.6,22.8,0,0,0,—,—
+12624093,2A_Metric_Comparison,inv_bw_load=8Mbps,R1->R2->R3->R4->R8,100.0,17.92,19.36,0,0,0,—,—
+12624093,2A_Metric_Comparison,hop_load=18Mbps,R1->R5->R8,57.5,43.34,53.2,255,0,0,—,—
+12624093,2A_Metric_Comparison,inv_bw_load=18Mbps,R1->R2->R3->R4->R8,100.0,19.84,23.2,0,0,0,—,—
+12624093,2A_Metric_Comparison,hop_load=32Mbps,R1->R5->R8,31.94,43.63,53.2,735,0,0,—,—
+12624093,2A_Metric_Comparison,inv_bw_load=32Mbps,R1->R2->R3->R4->R8,100.0,22.72,28.48,0,0,0,—,—
+12624093,2B_Link_Failure_Convergence,fail_R4_R8_at_tick_22,R1->R2->R3->R4->R8 -> R1->R2->R3->R7->R8,97.5,22.14,28.96,9,11,2,—,—
+12624093,2C_OSPF_Scaling,Flat_OSPF_10_Flaps,R1->R2->R3->R4->R8,—,—,—,—,—,0,110,4.0
+12624093,2C_OSPF_Scaling,Hierarchical_OSPF_10_Flaps,R1->R2->R3->R4->R8,—,—,—,—,—,0,40,4.0
+12624093,2C_Load_Oscillation,Undamped_Load_Weights,2_distinct_paths,100.0,23.3,31.56,0,0,35,—,—
+12624093,2C_Load_Oscillation,Smoothed_Load_alpha0.25,2_distinct_paths,100.0,22.77,29.4,0,0,18,—,—

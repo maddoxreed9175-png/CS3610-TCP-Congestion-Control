@@ -1,0 +1,94 @@
+=== Part 1 Experiment Log | student_id=12624093 | link_mbps=12.0 | base_BDP=40 pkts ===
+
+--- Exp 1A (0.5x_BDP, buffer=20 pkts) | Tahoe ---
+t= 0.220s [Tahoe] 3_DUP_ACK (CONG_LOSS, rtt=55.0ms): cwnd 85.00 -> 1.00, ssthresh=42.50
+t= 0.945s [Tahoe] 3_DUP_ACK (CONG_LOSS, rtt=55.0ms): cwnd 56.42 -> 1.00, ssthresh=28.21
+t= 2.220s [Tahoe] 3_DUP_ACK (CONG_LOSS, rtt=55.0ms): cwnd 56.44 -> 1.00, ssthresh=28.22
+t= 3.495s [Tahoe] 3_DUP_ACK (CONG_LOSS, rtt=55.0ms): cwnd 56.44 -> 1.00, ssthresh=28.22
+t= 4.770s [Tahoe] 3_DUP_ACK (CONG_LOSS, rtt=55.0ms): cwnd 56.44 -> 1.00, ssthresh=28.22
+t= 6.045s [Tahoe] 3_DUP_ACK (CONG_LOSS, rtt=55.0ms): cwnd 56.44 -> 1.00, ssthresh=28.22
+t= 7.320s [Tahoe] 3_DUP_ACK (CONG_LOSS, rtt=55.0ms): cwnd 56.44 -> 1.00, ssthresh=28.22
+t= 8.595s [Tahoe] 3_DUP_ACK (CONG_LOSS, rtt=55.0ms): cwnd 56.44 -> 1.00, ssthresh=28.22
+t= 9.870s [Tahoe] 3_DUP_ACK (CONG_LOSS, rtt=55.0ms): cwnd 56.44 -> 1.00, ssthresh=28.22
+t=11.145s [Tahoe] 3_DUP_ACK (CONG_LOSS, rtt=55.0ms): cwnd 56.44 -> 1.00, ssthresh=28.22
+
+--- Exp 1A (0.5x_BDP, buffer=20 pkts) | Reno ---
+t= 0.220s [Reno] 3_DUP_ACK (CONG_LOSS, rtt=55.0ms): cwnd 85.00 -> 45.50 (fast-rec) -> 42.50, ssthresh=42.50
+t= 0.915s [Reno] 3_DUP_ACK (CONG_LOSS, rtt=55.0ms): cwnd 56.45 -> 31.22 (fast-rec) -> 28.22, ssthresh=28.22
+t= 2.170s [Reno] 3_DUP_ACK (CONG_LOSS, rtt=55.0ms): cwnd 56.44 -> 31.22 (fast-rec) -> 28.22, ssthresh=28.22
+t= 3.425s [Reno] 3_DUP_ACK (CONG_LOSS, rtt=55.0ms): cwnd 56.44 -> 31.22 (fast-rec) -> 28.22, ssthresh=28.22
+t= 4.680s [Reno] 3_DUP_ACK (CONG_LOSS, rtt=55.0ms): cwnd 56.44 -> 31.22 (fast-rec) -> 28.22, ssthresh=28.22
+t= 5.935s [Reno] 3_DUP_ACK (CONG_LOSS, rtt=55.0ms): cwnd 56.44 -> 31.22 (fast-rec) -> 28.22, ssthresh=28.22
+t= 7.190s [Reno] 3_DUP_ACK (CONG_LOSS, rtt=55.0ms): cwnd 56.44 -> 31.22 (fast-rec) -> 28.22, ssthresh=28.22
+t= 8.445s [Reno] 3_DUP_ACK (CONG_LOSS, rtt=55.0ms): cwnd 56.44 -> 31.22 (fast-rec) -> 28.22, ssthresh=28.22
+t= 9.700s [Reno] 3_DUP_ACK (CONG_LOSS, rtt=55.0ms): cwnd 56.44 -> 31.22 (fast-rec) -> 28.22, ssthresh=28.22
+t=10.955s [Reno] 3_DUP_ACK (CONG_LOSS, rtt=55.0ms): cwnd 56.44 -> 31.22 (fast-rec) -> 28.22, ssthresh=28.22
+
+--- Exp 1A (0.5x_BDP, buffer=20 pkts) | Cubic ---
+t= 0.220s [Cubic] 3_DUP_ACK (CONG_LOSS, rtt=55.0ms): cwnd 85.00 -> 42.50, ssthresh=42.50
+t= 0.820s [Cubic] 3_DUP_ACK (CONG_LOSS, rtt=55.0ms): cwnd 56.61 -> 28.30, ssthresh=28.30
+t= 3.495s [Cubic] 3_DUP_ACK (CONG_LOSS, rtt=55.0ms): cwnd 55.52 -> 27.76, ssthresh=27.76
+t= 6.550s [Cubic] 3_DUP_ACK (CONG_LOSS, rtt=55.0ms): cwnd 55.55 -> 27.77, ssthresh=27.77
+t= 9.590s [Cubic] 3_DUP_ACK (CONG_LOSS, rtt=55.0ms): cwnd 55.53 -> 27.77, ssthresh=27.77
+
+--- Exp 1A (1x_BDP, buffer=40 pkts) | Tahoe ---
+t= 0.255s [Tahoe] 3_DUP_ACK (CONG_LOSS, rtt=75.0ms): cwnd 120.00 -> 1.00, ssthresh=60.00
+t= 1.440s [Tahoe] 3_DUP_ACK (CONG_LOSS, rtt=75.0ms): cwnd 76.43 -> 1.00, ssthresh=38.22
+t= 3.645s [Tahoe] 3_DUP_ACK (CONG_LOSS, rtt=75.0ms): cwnd 76.46 -> 1.00, ssthresh=38.23
+t= 5.850s [Tahoe] 3_DUP_ACK (CONG_LOSS, rtt=75.0ms): cwnd 76.46 -> 1.00, ssthresh=38.23
+t= 8.055s [Tahoe] 3_DUP_ACK (CONG_LOSS, rtt=75.0ms): cwnd 76.46 -> 1.00, ssthresh=38.23
+t=10.260s [Tahoe] 3_DUP_ACK (CONG_LOSS, rtt=75.0ms): cwnd 76.46 -> 1.00, ssthresh=38.23
+
+--- Exp 1A (1x_BDP, buffer=40 pkts) | Reno ---
+t= 0.255s [Reno] 3_DUP_ACK (CONG_LOSS, rtt=75.0ms): cwnd 120.00 -> 63.00 (fast-rec) -> 60.00, ssthresh=60.00
+t= 1.385s [Reno] 3_DUP_ACK (CONG_LOSS, rtt=75.0ms): cwnd 76.49 -> 41.24 (fast-rec) -> 38.24, ssthresh=38.24
+t= 3.585s [Reno] 3_DUP_ACK (CONG_LOSS, rtt=75.0ms): cwnd 76.51 -> 41.25 (fast-rec) -> 38.25, ssthresh=38.25
+t= 5.780s [Reno] 3_DUP_ACK (CONG_LOSS, rtt=75.0ms): cwnd 76.45 -> 41.22 (fast-rec) -> 38.22, ssthresh=38.22
+t= 7.980s [Reno] 3_DUP_ACK (CONG_LOSS, rtt=75.0ms): cwnd 76.50 -> 41.25 (fast-rec) -> 38.25, ssthresh=38.25
+t=10.175s [Reno] 3_DUP_ACK (CONG_LOSS, rtt=75.0ms): cwnd 76.44 -> 41.22 (fast-rec) -> 38.22, ssthresh=38.22
+
+--- Exp 1A (1x_BDP, buffer=40 pkts) | Cubic ---
+t= 0.255s [Cubic] 3_DUP_ACK (CONG_LOSS, rtt=75.0ms): cwnd 120.00 -> 60.00, ssthresh=60.00
+t= 0.835s [Cubic] 3_DUP_ACK (CONG_LOSS, rtt=75.0ms): cwnd 77.44 -> 38.72, ssthresh=38.72
+t= 3.725s [Cubic] 3_DUP_ACK (CONG_LOSS, rtt=75.0ms): cwnd 75.71 -> 37.86, ssthresh=37.86
+t= 7.260s [Cubic] 3_DUP_ACK (CONG_LOSS, rtt=75.0ms): cwnd 75.54 -> 37.77, ssthresh=37.77
+t=10.870s [Cubic] 3_DUP_ACK (CONG_LOSS, rtt=75.0ms): cwnd 75.54 -> 37.77, ssthresh=37.77
+
+--- Exp 1A (8x_BDP, buffer=320 pkts) | Tahoe ---
+t= 0.720s [Tahoe] 3_DUP_ACK (CONG_LOSS, rtt=355.0ms): cwnd 512.14 -> 1.00, ssthresh=256.07
+
+--- Exp 1A (8x_BDP, buffer=320 pkts) | Reno ---
+t= 0.720s [Reno] 3_DUP_ACK (CONG_LOSS, rtt=355.0ms): cwnd 512.14 -> 259.07 (fast-rec) -> 256.07, ssthresh=256.07
+
+--- Exp 1A (8x_BDP, buffer=320 pkts) | Cubic ---
+t= 0.720s [Cubic] 3_DUP_ACK (CONG_LOSS, rtt=355.0ms): cwnd 512.02 -> 256.01, ssthresh=256.01
+t= 2.390s [Cubic] 3_DUP_ACK (CONG_LOSS, rtt=355.0ms): cwnd 375.68 -> 187.84, ssthresh=187.84
+t= 6.890s [Cubic] 3_DUP_ACK (CONG_LOSS, rtt=355.0ms): cwnd 361.01 -> 180.51, ssthresh=180.51
+
+--- Exp 1B (High RTT=160ms, 0.25% random loss) | Tahoe ---
+t= 1.055s [Tahoe] 3_DUP_ACK (RAND_LOSS, rtt=160.0ms): cwnd 160.89 -> 1.00, ssthresh=80.44
+t= 2.210s [Tahoe] 3_DUP_ACK (RAND_LOSS, rtt=160.0ms): cwnd 84.14 -> 1.00, ssthresh=42.07
+t= 3.695s [Tahoe] 3_DUP_ACK (RAND_LOSS, rtt=160.0ms): cwnd 48.34 -> 1.00, ssthresh=24.17
+t= 6.100s [Tahoe] 3_DUP_ACK (RAND_LOSS, rtt=160.0ms): cwnd 36.32 -> 1.00, ssthresh=18.16
+t= 6.770s [Tahoe] 3_DUP_ACK (RAND_LOSS, rtt=160.0ms): cwnd 19.67 -> 1.00, ssthresh=9.84
+t=10.230s [Tahoe] 3_DUP_ACK (RAND_LOSS, rtt=160.0ms): cwnd 28.83 -> 1.00, ssthresh=14.41
+t=11.945s [Tahoe] 3_DUP_ACK (RAND_LOSS, rtt=160.0ms): cwnd 23.18 -> 1.00, ssthresh=11.59
+
+--- Exp 1B (High RTT=160ms, 0.25% random loss) | Reno ---
+t= 1.055s [Reno] 3_DUP_ACK (RAND_LOSS, rtt=160.0ms): cwnd 160.89 -> 83.44 (fast-rec) -> 80.44, ssthresh=80.44
+t= 1.715s [Reno] 3_DUP_ACK (RAND_LOSS, rtt=160.0ms): cwnd 84.54 -> 45.27 (fast-rec) -> 42.27, ssthresh=42.27
+t= 2.730s [Reno] 3_DUP_ACK (RAND_LOSS, rtt=160.0ms): cwnd 48.57 -> 27.28 (fast-rec) -> 24.28, ssthresh=24.28
+t= 4.695s [Reno] 3_DUP_ACK (RAND_LOSS, rtt=160.0ms): cwnd 36.53 -> 21.26 (fast-rec) -> 18.26, ssthresh=18.26
+t= 4.965s [Reno] 3_DUP_ACK (RAND_LOSS, rtt=160.0ms): cwnd 19.94 -> 12.97 (fast-rec) -> 9.97, ssthresh=9.97
+t= 8.040s [Reno] 3_DUP_ACK (RAND_LOSS, rtt=160.0ms): cwnd 29.13 -> 17.56 (fast-rec) -> 14.56, ssthresh=14.56
+t= 9.475s [Reno] 3_DUP_ACK (RAND_LOSS, rtt=160.0ms): cwnd 23.51 -> 14.75 (fast-rec) -> 11.75, ssthresh=11.75
+
+--- Exp 1B (High RTT=160ms, 0.25% random loss) | Cubic ---
+t= 1.055s [Cubic] 3_DUP_ACK (RAND_LOSS, rtt=160.0ms): cwnd 160.14 -> 80.07, ssthresh=80.07
+t= 1.655s [Cubic] 3_DUP_ACK (RAND_LOSS, rtt=160.0ms): cwnd 102.05 -> 51.03, ssthresh=51.03
+t= 2.405s [Cubic] 3_DUP_ACK (RAND_LOSS, rtt=160.0ms): cwnd 70.45 -> 35.22, ssthresh=35.22
+t= 3.660s [Cubic] 3_DUP_ACK (RAND_LOSS, rtt=160.0ms): cwnd 57.29 -> 28.64, ssthresh=28.64
+t= 3.835s [Cubic] 3_DUP_ACK (RAND_LOSS, rtt=160.0ms): cwnd 31.97 -> 15.99, ssthresh=15.99
+t= 6.125s [Cubic] 3_DUP_ACK (RAND_LOSS, rtt=160.0ms): cwnd 31.61 -> 15.81, ssthresh=15.81
+t= 7.340s [Cubic] 3_DUP_ACK (RAND_LOSS, rtt=160.0ms): cwnd 27.38 -> 13.69, ssthresh=13.69
+t=12.260s [Cubic] 3_DUP_ACK (RAND_LOSS, rtt=160.0ms): cwnd 29.83 -> 14.92, ssthresh=14.92

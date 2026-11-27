@@ -1,0 +1,14 @@
+=== Part 2 Link-State Routing Log | student_id=12624093 | fail_tick=22 ===
+
+--- Exp 2B: Link R4<->R8 Failure & LSA Convergence Packet Trace ---
+tick=22 [LINK_DOWN] Physical link R4<->R8 failed; R4 and R8 originate LSAs.
+tick=22 [LSA_FLOOD] Routers recomputed Dijkstra with R4<->R8 removed: R4, R8
+tick=22 [PKT #0441 TTL_EXPIRED_LOOP] path=R1 -> R2 -> R3 -> R4 -> R3 -> R4 -> R3 -> R4 -> R3 | tables: R1->R8 via R2, R2->R8 via R3, R3->R8 via R4, R4->R8 via R3, R5->R8 via R8, R6->R8 via R7, R7->R8 via R8
+tick=23 [LSA_FLOOD] Routers recomputed Dijkstra with R4<->R8 removed: R3, R5, R7
+tick=24 [LSA_FLOOD] Routers recomputed Dijkstra with R4<->R8 removed: R1, R2, R6
+
+--- Exp 2C (Undamped_Load_Weights): path_switches=35 across 36 ticks ---
+  Tick-by-tick R1->R8 paths (first 16 ticks): R1->R2->R3->R4->R8 | R1->R6->R7->R8 | R1->R2->R3->R4->R8 | R1->R6->R7->R8 | R1->R2->R3->R4->R8 | R1->R6->R7->R8 | R1->R2->R3->R4->R8 | R1->R6->R7->R8 | R1->R2->R3->R4->R8 | R1->R6->R7->R8 | R1->R2->R3->R4->R8 | R1->R6->R7->R8 | R1->R2->R3->R4->R8 | R1->R6->R7->R8 | R1->R2->R3->R4->R8 | R1->R6->R7->R8
+
+--- Exp 2C (Smoothed_Load_alpha0.25): path_switches=18 across 36 ticks ---
+  Tick-by-tick R1->R8 paths (first 16 ticks): R1->R2->R3->R4->R8 | R1->R6->R7->R8 | R1->R2->R3->R4->R8 | R1->R2->R3->R4->R8 | R1->R2->R3->R4->R8 | R1->R6->R7->R8 | R1->R2->R3->R4->R8 | R1->R2->R3->R4->R8 | R1->R2->R3->R4->R8 | R1->R6->R7->R8 | R1->R2->R3->R4->R8 | R1->R2->R3->R4->R8 | R1->R2->R3->R4->R8 | R1->R6->R7->R8 | R1->R2->R3->R4->R8 | R1->R2->R3->R4->R8

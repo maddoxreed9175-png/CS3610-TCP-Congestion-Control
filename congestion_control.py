@@ -61,17 +61,22 @@ class Tahoe(CongestionController):
     def on_ack(self, now_sec: float, rtt_ms: float) -> None:
         self._observe_rtt(rtt_ms)
         # TODO (Part 1): Implement Slow Start and Congestion Avoidance for TCP Tahoe.
-        raise NotImplementedError("TODO: Implement Tahoe.on_ack")
+        if self.cwnd < self.ssthresh:
+            self.cwnd += 1.0
+        else:
+            self.cwnd += 1.0 / self.cwnd
 
     def on_triple_dup_ack(self, now_sec: float, rtt_ms: float) -> None:
         self._observe_rtt(rtt_ms)
         # TODO (Part 1): Update ssthresh (floor 2.0) and reset cwnd to 1.0.
-        raise NotImplementedError("TODO: Implement Tahoe.on_triple_dup_ack")
+        self.ssthresh = max(2.0, self.cwnd / 2.0)
+        self.cwnd = 1.0
 
     def on_timeout(self, now_sec: float, rtt_ms: float) -> None:
         self._observe_rtt(rtt_ms)
         # TODO (Part 1): Update ssthresh (floor 2.0) and reset cwnd to 1.0.
-        raise NotImplementedError("TODO: Implement Tahoe.on_timeout")
+        self.ssthresh = max(2.0, self.cwnd / 2.0)
+        self.cwnd = 1.0
 
 
 class Reno(CongestionController):
@@ -95,21 +100,30 @@ class Reno(CongestionController):
     def on_ack(self, now_sec: float, rtt_ms: float) -> None:
         self._observe_rtt(rtt_ms)
         # TODO (Part 1): Implement Slow Start and Congestion Avoidance for TCP Reno.
-        raise NotImplementedError("TODO: Implement Reno.on_ack")
+        if self.cwnd < self.ssthresh:
+            self.cwnd += 1.0
+        else:
+            self.cwnd += 1.0 / self.cwnd
 
     def on_triple_dup_ack(self, now_sec: float, rtt_ms: float) -> None:
         self._observe_rtt(rtt_ms)
         # TODO (Part 1): Enter Fast Recovery.
-        raise NotImplementedError("TODO: Implement Reno.on_triple_dup_ack")
+        self.ssthresh = max(2.0, self.cwnd / 2.0)
+        self.cwnd = self.ssthresh + 3.0
+        self.in_fast_recovery = True
 
     def on_recovery_ack(self, now_sec: float, rtt_ms: float) -> None:
         # TODO (Part 1): Exit Fast Recovery if currently active.
-        raise NotImplementedError("TODO: Implement Reno.on_recovery_ack")
+        if self.in_fast_recovery:
+            self.cwnd = self.ssthresh
+            self.in_fast_recovery = False
 
     def on_timeout(self, now_sec: float, rtt_ms: float) -> None:
         self._observe_rtt(rtt_ms)
         # TODO (Part 1): Handle retransmission timeout.
-        raise NotImplementedError("TODO: Implement Reno.on_timeout")
+        self.in_fast_recovery = False
+        self.ssthresh = max(2.0, self.cwnd / 2.0)
+        self.cwnd = 1.0
 
 
 class Cubic(CongestionController):
@@ -149,17 +163,43 @@ class Cubic(CongestionController):
     def on_ack(self, now_sec: float, rtt_ms: float) -> None:
         self._observe_rtt(rtt_ms)
         # TODO (Part 1): Implement initial Slow Start and CUBIC window growth.
-        raise NotImplementedError("TODO: Implement Cubic.on_ack")
+        # Initial Slow Start (no loss seen yet)
+        if self.w_max is None and self.cwnd < self.ssthresh:
+            self.cwnd += 1.0
+            return
+
+        # Cubic Congestion Avoidance
+        if self.w_max is None:
+            self.w_max = self.cwnd
+            self.epoch_start = now_sec
+            k = 0.0
+        else:
+            k = ((self.w_max * (1.0 - self.beta)) / self.c) ** (1.0 / 3.0)
+
+        t = max(0.0, now_sec - self.epoch_start)
+        rtt_sec = rtt_ms / 1000.0
+        w_cubic = self.c * ((t + rtt_sec - k) ** 3) + self.w_max
+
+        if w_cubic > self.cwnd:
+            self.cwnd += max((w_cubic - self.cwnd) / self.cwnd, 1.0 / self.cwnd)
+        else:
+            self.cwnd += 0.15 / self.cwnd
 
     def on_triple_dup_ack(self, now_sec: float, rtt_ms: float) -> None:
         self._observe_rtt(rtt_ms)
         # TODO (Part 1): Record w_max, reduce window by beta, and reset epoch_start.
-        raise NotImplementedError("TODO: Implement Cubic.on_triple_dup_ack")
+        self.w_max = self.cwnd
+        self.ssthresh = max(2.0, self.cwnd * self.beta)
+        self.cwnd = self.ssthresh
+        self.epoch_start = now_sec
 
     def on_timeout(self, now_sec: float, rtt_ms: float) -> None:
         self._observe_rtt(rtt_ms)
         # TODO (Part 1): Record w_max, update ssthresh, reset cwnd = 1.0 and epoch_start.
-        raise NotImplementedError("TODO: Implement Cubic.on_timeout")
+        self.w_max = self.cwnd
+        self.ssthresh = max(2.0, self.cwnd * self.beta)
+        self.cwnd = 1.0
+        self.epoch_start = now_sec
 
 
 class MyCongestionControl(CongestionController):
@@ -189,19 +229,46 @@ class MyCongestionControl(CongestionController):
 
     def __init__(self, init_cwnd: float = 2.0, init_ssthresh: float = 32.0) -> None:
         super().__init__(init_cwnd, init_ssthresh)
-        # Add any custom state variables you need here.
+        # Delay-based (Vegas-style) controller: estimate packets queued in the
+        # bottleneck as diff = cwnd * (1 - min_rtt / rtt) and keep it in [alpha, beta].
+        self.alpha: float = 2.0   # grow if fewer than alpha packets are queued
+        self.beta: float = 4.0    # shrink if more than beta packets are queued
+        self.gamma: float = 2.0   # leave slow start once queue estimate exceeds gamma
+        self.in_slow_start: bool = True
 
     def on_ack(self, now_sec: float, rtt_ms: float) -> None:
         self._observe_rtt(rtt_ms)
         # TODO (Bonus Part 3): Implement your custom ACK window update.
-        raise NotImplementedError("TODO (Bonus): Implement MyCongestionControl.on_ack")
+        if rtt_ms <= 0.0 or self.min_rtt_ms == float("inf"):
+            return
+        queued = self.cwnd * (1.0 - self.min_rtt_ms / rtt_ms)
+
+        if self.in_slow_start:
+            if queued > self.gamma or self.cwnd >= self.ssthresh:
+                # Queue is building: switch to the estimated BDP plus a small cushion.
+                self.in_slow_start = False
+                self.cwnd = max(2.0, self.cwnd * self.min_rtt_ms / rtt_ms + self.alpha)
+                self.ssthresh = max(2.0, self.cwnd)
+            else:
+                self.cwnd += 1.0
+            return
+
+        if queued < self.alpha:
+            self.cwnd += 1.0 / self.cwnd
+        elif queued > self.beta:
+            self.cwnd = max(2.0, self.cwnd - 1.0 / self.cwnd)
 
     def on_triple_dup_ack(self, now_sec: float, rtt_ms: float) -> None:
         self._observe_rtt(rtt_ms)
         # TODO (Bonus Part 3): Implement your custom 3-duplicate-ACK response.
-        raise NotImplementedError("TODO (Bonus): Implement MyCongestionControl.on_triple_dup_ack")
+        # Mild back-off: delay already keeps queues short, so loss is likely random/competing flows.
+        self.in_slow_start = False
+        self.cwnd = max(2.0, self.cwnd * 0.8)
+        self.ssthresh = max(2.0, self.cwnd)
 
     def on_timeout(self, now_sec: float, rtt_ms: float) -> None:
         self._observe_rtt(rtt_ms)
         # TODO (Bonus Part 3): Implement your custom timeout response.
-        raise NotImplementedError("TODO (Bonus): Implement MyCongestionControl.on_timeout")
+        self.in_slow_start = False
+        self.ssthresh = max(2.0, self.cwnd / 2.0)
+        self.cwnd = max(2.0, self.cwnd / 2.0)

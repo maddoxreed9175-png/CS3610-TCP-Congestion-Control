@@ -1,0 +1,6 @@
+student_id,test,flow,goodput_mbps,utilization_pct,avg_rtt_ms,bandwidth_share_pct,status
+12624093,3A_DeepBuffer_8xBDP_Solo,Reno (baseline),11.86,98.9,272.7,100.0,BASELINE
+12624093,3A_DeepBuffer_8xBDP_Solo,Cubic (baseline),11.86,98.9,292.1,100.0,BASELINE
+12624093,3A_DeepBuffer_8xBDP_Solo,MyCongestionControl,11.90,99.2,43.7,100.0,PASS
+12624093,3B_Shared_with_Reno,MyCC,1.66,13.8,83.3,14.0,OBSERVE_AND_ANALYZE
+12624093,3B_Shared_with_Reno,Reno,10.24,85.3,87.7,86.0,OBSERVE_AND_ANALYZE
